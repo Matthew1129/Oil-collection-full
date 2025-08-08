@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html><head><title>Report</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"></head>
+<body class="container mt-5">
+<h2>End-of-Month Traceability Report</h2>
+<table class="table">
+<tr><th>Date</th><th>Restaurant</th><th>Gallons</th><th>Driver</th></tr>
+{% for p in pickups %}
+<tr><td>{{ p.date }}</td><td>{{ p.restaurant }}</td><td>{{ p.gallons }}</td><td>{{ p.driver }}</td></tr>
+{% endfor %}
+</table>
+<a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+</body></html>

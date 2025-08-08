@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head><title>Dashboard</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"></head>
+<body class="container mt-5">
+<h2>Welcome {{ user }}</h2>
+<a href="{{ url_for('logout') }}">Logout</a><br><br>
+{% if role == 'admin' %}
+<a href="{{ url_for('view_restaurants') }}">Manage Restaurants</a><br>
+<a href="{{ url_for('report') }}">Monthly Report</a><br>
+<a href="{{ url_for('optimize_route') }}">Generate Route</a><br><br>
+<form method="POST" action="{{ url_for('add_restaurant') }}">
+    <h5>Add Restaurant</h5>
+    <input name="name" class="form-control" placeholder="Name" required>
+    <input name="address" class="form-control" placeholder="Address" required>
+    <input name="city" class="form-control" placeholder="City" required>
+    <input name="state" class="form-control" placeholder="State" required>
+    <button class="btn btn-success mt-2">Add Restaurant</button>
+</form>
+{% endif %}
+<br>
+<h4>Log New Pickup</h4>
+<form method="POST" action="{{ url_for('log_pickup') }}">
+    <input name="restaurant" class="form-control" placeholder="Restaurant Name" required>
+    <input name="gallons" class="form-control" placeholder="Gallons Collected" required>
+    <button class="btn btn-primary mt-2">Log Pickup</button>
+</form>
+</body></html>
